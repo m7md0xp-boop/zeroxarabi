@@ -52,7 +52,7 @@ const news = games.flatMap((g) => (g.changes ?? []).filter((c) => !c.ar.startsWi
 $("#newslist").append(...news.map(({ g, c }) => el("li", {}, el("a", { href: "#g/" + g.id }, el("time", { dateTime: c.date, textContent: day(c.date) }), el("b", { textContent: `${g.nameAr || g.name}، نسخة ${c.v}` }), el("p", { textContent: c.ar })))));
 $("#news").hidden = !news.length;
 
-if (/^https:\/\//.test(extra.support)) { $("#supportlink").href = extra.support; document.querySelectorAll("[data-support]").forEach((x) => (x.hidden = false)); }
+if (/^https:\/\//.test(extra.support)) { document.querySelectorAll("[data-supportlink]").forEach((x) => (x.href = extra.support)); document.querySelectorAll("[data-support]").forEach((x) => (x.hidden = false)); }
 
 const dlg = $("#dlg");
 function open(g) {

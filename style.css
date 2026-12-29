@@ -50,3 +50,4 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:cover}.d{padding:22px 26px 28
 @media(max-width:900px){.top .wrap{flex-wrap:wrap;gap:0 16px;padding-top:10px}nav{order:3;width:100%;overflow-x:auto;gap:20px;font-size:15px}.brand{margin-inline-end:auto}html{scroll-padding-top:125px}.wall{width:120%;opacity:.5}.hero::after{background:linear-gradient(0deg,var(--bg) 25%,#0b0b0e99)}}
 @media(max-width:560px){.brand i,.top .long{display:none}.news a{grid-template-columns:1fr}.news p{grid-column:1}.hero .btn{width:100%}.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:10px}.d{padding:18px 18px 24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.btn.sup{gap:9px;background:#e21e2826;border-color:#e21e288c}.btn.sup:hover{background:var(--red)}.btn.sup svg{color:#ff4a53;flex:none}.btn.sup:hover svg{color:#fff}
