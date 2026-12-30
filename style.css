@@ -53,3 +53,5 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:cover}.d{padding:22px 26px 28
 .btn.sup{gap:9px;background:#e21e2826;border-color:#e21e288c}.btn.sup:hover{background:var(--red)}.btn.sup svg{color:#ff4a53;flex:none}.btn.sup:hover svg{color:#fff}
 .makers { margin: 0 0 22px; padding: 12px 16px; border-inline-start: 3px solid #e21e28; background: rgba(255,255,255,.04); border-radius: 10px; line-height: 1.9; }
 .hero .trial { margin: 18px 0 0; padding: 10px 16px; border: 1px solid rgba(240,181,74,.45); border-radius: 12px; background: rgba(240,181,74,.1); line-height: 1.8; }
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;border:1px solid rgba(255,255,255,.14)}
+.filmnote{margin:10px 0 0;font-size:14px;opacity:.65}
