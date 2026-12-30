@@ -1,9 +1,17 @@
 // The list is the app's own live list, so new translations and updates show up here without touching the site.
 const LIVE = "https://raw.githubusercontent.com/m7md0xp-boop/zerox-arabi-packs/main/catalog.signed.json";
-const DISCORD = "https://discord.gg/rRwbTa3MAN";
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
 const get = async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+// the app's own update file: the download button always points at the newest version. The address in index.html is only the spare.
+const APP = "https://raw.githubusercontent.com/m7md0xp-boop/zerox-arabi-packs/main/app/latest.json";
+let exe = document.querySelector("[data-app]").href;
+get(APP).then((m) => {
+  const u = m.platforms["windows-x86_64"].url;
+  if (!/^https:\/\/github\.com\/m7md0xp-boop\/zerox-arabi-packs\/releases\/download\/app-[\d.]+\/ZeroxArabi_[\d.]+_Setup\.exe$/.test(u)) return;
+  exe = u; document.querySelectorAll("[data-app]").forEach((a) => (a.href = u));
+  $("#appver").textContent = `النسخة ${m.version}. `;
+}).catch(() => {});
 
 const extra = await get("extra.json").catch(() => ({ art: [], fit: {}, support: "" }));
 let list;
@@ -60,7 +68,8 @@ function open(g) {
   const fact = (k, v) => v && facts.append(el("dt", { textContent: k }), el("dd", { textContent: v }));
   fact("الحالة", state(g)[1]); fact("المعرّب", g.translator); fact("نسخة التعريب", `${g.version} (${day(g.updatedAt)})`); fact("الحجم", mb(g.pack.size)); fact("مع تحديثات اللعبة", FIT[extra.fit[g.id]]);
   const x = el("button", { className: "close", type: "button", textContent: "✕" }); x.setAttribute("aria-label", "إغلاق"); x.onclick = () => dlg.close();
-  const links = el("div", { className: "row" }, el("a", { className: "btn", href: DISCORD, target: "_blank", rel: "noopener", textContent: "حمّل البرنامج من ديسكورد" }));
+  const links = el("div", { className: "row" }, el("a", { className: "btn", href: exe, textContent: "حمّل البرنامج" }));
+  links.firstChild.dataset.app = "";
   if (/^\d+$/.test(g.steamAppId)) links.append(el("a", { className: "btn ghost", href: "https://store.steampowered.com/app/" + g.steamAppId, target: "_blank", rel: "noopener", textContent: "اللعبة في ستيم" }));
   else if (/^https:\/\//.test(g.page ?? "")) links.append(el("a", { className: "btn ghost", href: g.page, target: "_blank", rel: "noopener", textContent: "موقع اللعبة" }));
   if (/^[\w-]{11}$/.test(g.video ?? "")) links.append(el("a", { className: "btn ghost", href: "https://www.youtube.com/watch?v=" + g.video, target: "_blank", rel: "noopener", textContent: "الحلقة على يوتيوب" }));
