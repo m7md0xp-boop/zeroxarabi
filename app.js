@@ -10,7 +10,7 @@ get(APP).then((m) => {
   const u = m.platforms["windows-x86_64"].url;
   if (!/^https:\/\/github\.com\/m7md0xp-boop\/zerox-arabi-packs\/releases\/download\/app-[\d.]+\/ZeroxArabi_[\d.]+_Setup\.exe$/.test(u)) return;
   exe = u; document.querySelectorAll("[data-app]").forEach((a) => (a.href = u));
-  $("#appver").textContent = `النسخة ${m.version}. `;
+  $("#appver").textContent = `النسخة التجريبية ${m.version}. `;
 }).catch(() => {});
 
 const extra = await get("extra.json").catch(() => ({ art: [], fit: {}, support: "" }));
@@ -66,10 +66,11 @@ const dlg = $("#dlg");
 function open(g) {
   const facts = el("dl", { className: "facts" });
   const fact = (k, v) => v && facts.append(el("dt", { textContent: k }), el("dd", { textContent: v }));
-  fact("الحالة", state(g)[1]); fact("المعرّب", g.translator); fact("نسخة التعريب", `${g.version} (${day(g.updatedAt)})`); fact("الحجم", mb(g.pack.size)); fact("مع تحديثات اللعبة", FIT[extra.fit[g.id]]);
+  fact("الحالة", state(g)[1]); fact("المعرّب", g.translator); fact("صاحب التعريب", /^(iZEROXP|تصحيح iZEROXP)( |$)/.test(g.translator) ? "✍️ من تعريبي" : "🤝 لمعرّب ثاني، وأنزّله وأحدّثه لكم"); fact("نسخة التعريب", `${g.version} (${day(g.updatedAt)})`); fact("الحجم", mb(g.pack.size)); fact("مع تحديثات اللعبة", FIT[extra.fit[g.id]]);
   const x = el("button", { className: "close", type: "button", textContent: "✕" }); x.setAttribute("aria-label", "إغلاق"); x.onclick = () => dlg.close();
-  const links = el("div", { className: "row" }, el("a", { className: "btn", href: exe, textContent: "حمّل البرنامج" }));
+  const links = el("div", { className: "row" }, el("a", { className: "btn ghost", href: exe, textContent: "ما عندك البرنامج؟ حمّله" }));
   links.firstChild.dataset.app = "";
+  if (/Windows/.test(navigator.userAgent)) links.prepend(el("a", { className: "btn", href: "zeroxarabi://game/" + g.id, textContent: "افتحها في البرنامج" }));
   if (/^\d+$/.test(g.steamAppId)) links.append(el("a", { className: "btn ghost", href: "https://store.steampowered.com/app/" + g.steamAppId, target: "_blank", rel: "noopener", textContent: "اللعبة في ستيم" }));
   else if (/^https:\/\//.test(g.page ?? "")) links.append(el("a", { className: "btn ghost", href: g.page, target: "_blank", rel: "noopener", textContent: "موقع اللعبة" }));
   if (/^[\w-]{11}$/.test(g.video ?? "")) links.append(el("a", { className: "btn ghost", href: "https://www.youtube.com/watch?v=" + g.video, target: "_blank", rel: "noopener", textContent: "الحلقة على يوتيوب" }));
