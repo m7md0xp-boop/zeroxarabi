@@ -84,3 +84,10 @@ const route = () => { const g = byId.get(location.hash.match(/^#g\/([\w-]+)$/)?.
 dlg.addEventListener("close", () => { document.title = TITLE; if (location.hash.startsWith("#g/")) history.replaceState(null, "", location.pathname + location.search); });
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 addEventListener("hashchange", route); route();
+
+// one count per visit: a number only, no cookies. The server sends it back once it is worth showing.
+if (location.origin === "https://m7md0xp-boop.github.io" && !navigator.globalPrivacyControl)
+  get("https://zerox-arabi-api.zerox-arabi-worker.workers.dev/api/hit").then((r) => {
+    if (!(r.visits > 0)) return;
+    $("#visits").textContent = `👁️ ${r.visits.toLocaleString("en")} زيارة للموقع`; $("#visits").hidden = false;
+  }).catch(() => {});
