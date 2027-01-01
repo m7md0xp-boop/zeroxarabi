@@ -91,3 +91,19 @@ if (location.origin === "https://m7md0xp-boop.github.io" && !navigator.globalPri
     if (!(r.visits > 0)) return;
     $("#visits").textContent = `👁️ ${r.visits.toLocaleString("en")} زيارة للموقع`; $("#visits").hidden = false;
   }).catch(() => {});
+
+// the monthly vote. Its page is on our server, where people sign in with Discord; here only the three games are shown.
+const API = "https://zerox-arabi-api.zerox-arabi-worker.workers.dev";
+get(API + "/api/poll").then(({ poll: p }) => {
+  if (!p) return;
+  const win = p.games.find((g) => g.id === p.winner);
+  $("#vh").textContent = p.over ? "انتهى التصويت" : "أي لعبة نعرّبها؟";
+  $("#vp").textContent = p.over ? (win ? `فازت ${win.ar}، وهي الجاية في التعريب.` : "النتيجة تنعلن في الديسكورد.") : "اختر وحدة من الثلاث، والفايزة تنزل في البرنامج مجانًا.";
+  $("#vgrid").append(...p.games.map((g) => {
+    const i = el("img", { src: g.image, alt: "", width: 460, height: 215, loading: "lazy" }); i.onerror = () => { i.onerror = null; i.src = "logo.png"; };
+    return el("a", { className: "card", href: API + "/vote" }, i, el("div", {}, el("b", { textContent: g.ar }), el("small", { textContent: g.name, dir: "ltr", style: "text-align:right" }), p.over ? el("span", { className: "state " + (g === win ? "ok" : "wait"), textContent: `${g === win ? "🏆 " : ""}${g.votes} صوت` }) : null));
+  }));
+  $("#vbtn").textContent = p.over ? "شوف النتيجة" : "صوّت الحين";
+  $("#vn").textContent = `👥 صوّت ${p.total}` + (p.over ? "" : ` · ينتهي ${new Date(p.ends).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long" })}`);
+  $("#vote").hidden = false;
+}).catch(() => {});

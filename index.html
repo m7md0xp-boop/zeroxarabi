@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://raw.githubusercontent.com https://i.ytimg.com data:; connect-src 'self' https://raw.githubusercontent.com https://zerox-arabi-api.zerox-arabi-worker.workers.dev; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://raw.githubusercontent.com https://i.ytimg.com https://shared.akamai.steamstatic.com data:; connect-src 'self' https://raw.githubusercontent.com https://zerox-arabi-api.zerox-arabi-worker.workers.dev; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>زيروكس عربي | تعريب ألعاب الكمبيوتر</title>
 <meta name="description" content="برنامج مجاني يركّب تعريب ألعابك بضغطة ويرجّعها مثل ما كانت بضغطة. شوف الألعاب المعرّبة وآخر التحديثات وطريقة التركيب.">
 <meta property="og:title" content="زيروكس عربي | تعريب ألعاب الكمبيوتر">
@@ -38,6 +38,12 @@
     <div class="head"><h2>شوف كيف يشتغل</h2><p>من التحميل إلى أول لعبة بالعربي، في دقيقة ونص.</p></div>
     <video class="film" controls playsinline preload="none" poster="v/poster-wide.jpg" width="1280" height="720" aria-label="شرح زيروكس عربي بالفيديو"><source src="v/zerox-arabi-1.0-wide.mp4" type="video/mp4">متصفحك ما يشغّل الفيديو. <a href="v/zerox-arabi-1.0.mp4">افتحه من هنا</a>.</video>
     <p class="filmnote">الصوت مولّد بالذكاء الاصطناعي (elevenlabs.io).</p>
+  </section>
+
+  <section id="vote" class="wrap" hidden>
+    <div class="head"><h2 id="vh"></h2><p id="vp"></p></div>
+    <div class="grid" id="vgrid"></div>
+    <div class="row vgo"><a class="btn" id="vbtn" href="https://zerox-arabi-api.zerox-arabi-worker.workers.dev/vote"></a><p id="vn"></p></div>
   </section>
 
   <section id="games" class="wrap">

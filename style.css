@@ -55,3 +55,4 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:cover}.d{padding:22px 26px 28
 .hero .trial { margin: 18px 0 0; padding: 10px 16px; border: 1px solid rgba(240,181,74,.45); border-radius: 12px; background: rgba(240,181,74,.1); line-height: 1.8; }
 .film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;border:1px solid rgba(255,255,255,.14)}
 .filmnote{margin:10px 0 0;font-size:14px;opacity:.65}
+.vgo{align-items:center;margin-top:24px}.vgo p{color:var(--muted)}
